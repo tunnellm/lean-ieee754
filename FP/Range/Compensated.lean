@@ -5,12 +5,7 @@ import FP.CompensationInput
 All executable quantities are rational; `none` means insufficient certification. -/
 namespace FP.Range
 
-def Interval.symmetric (e : ℚ) : Interval := ⟨-e, e⟩
 def Interval.singleton (x : ℚ) : Interval := ⟨x, x⟩
-
-theorem Interval.contains_symmetric {e : ℚ} {x : ℝ} (h : |x| ≤ (e : ℝ)) :
-    (Interval.symmetric e).Contains x := by
-  simpa [Interval.Contains, Interval.symmetric] using abs_le.mp h
 
 theorem Interval.contains_singleton (x : ℚ) : (Interval.singleton x).Contains (x : ℝ) :=
   ⟨le_rfl, le_rfl⟩

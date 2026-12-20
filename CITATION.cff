@@ -1,21 +1,20 @@
 cff-version: 1.2.0
-message: "To cite the version of the proofs you used, see https://doi.org/10.5281/zenodo.22775703."
+message: "For the version-specific DOI, select FP 0.2.0 at https://doi.org/10.5281/zenodo.22775703."
 type: software
 title: "FP: IEEE 754 arithmetic and floating-point numerical analysis in Lean"
 authors:
   - given-names: "Marc A."
     family-names: "Tunnell"
-version: 0.1.0
-date-released: "2026-09-15"
-doi: "10.5281/zenodo.22775704"
+version: "0.2.0"
 license: "Apache-2.0"
 repository-code: "https://github.com/tunnellm/lean-ieee754"
 abstract: >-
   A Lean 4 library for floating-point numerical error analysis, with traditional
   and mixed-error models, explicit IEEE 754 binary32/binary64 software arithmetic,
-  summation and dot-product bounds, and compensated-reduction range certificates.
-  Proofs establish the stated formal specifications and their qualifications;
-  this release does not claim complete IEEE 754 or hardware conformance.
+  summation and dot-product bounds, compensated-reduction range certificates,
+  and reusable numerical adapters. The IEEE 754-2019 proofs cover the explicit
+  binary software binding with default exception handling. Hardware and
+  compiler behavior are outside that scope.
 keywords:
   - Lean
   - formal verification

@@ -1,0 +1,14 @@
+name = "PortableRichFP"
+defaultTargets = ["Demo"]
+packagesDir = "../../../../../.lake/packages"
+
+[[require]]
+name = "fp-numerical-adapter"
+path = "../../../../../packages/fp-adapter"
+
+[[lean_lib]]
+name = "RichProof"
+srcDir = "../shared"
+
+[[lean_lib]]
+name = "Demo"

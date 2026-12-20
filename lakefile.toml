@@ -1,5 +1,5 @@
 name = "FP"
-version = "0.1.0"
+version = "0.2.0"
 description = "Lean proofs for IEEE 754 arithmetic and floating-point numerical analysis"
 license = "Apache-2.0"
 homepage = "https://github.com/tunnellm/lean-ieee754"
@@ -17,3 +17,12 @@ name = "FP"
 [[lean_exe]]
 name = "fp"
 root = "Main"
+
+[[require]]
+name = "numerical-adapters"
+path = "packages/numerical-adapters"
+
+[[lean_lib]]
+name = "NumericalAdapters"
+roots = []
+globs = ["NumericalAdapters.EnclosureTests", "NumericalAdapters.SafetyTests", "NumericalAdapters.EquivalenceTests", "NumericalAdapters.FaithfulTests", "NumericalAdapters.RichProvidersTests", "NumericalAdapters.TrajectoryTests", "NumericalAdapters.RichTests", "NumericalAdapters.ModeSelectionTests", "NumericalAdapters.ObservationTests","NumericalAdapters.ObservationLawsTests","NumericalAdapters.FlagLawsTests","NumericalAdapters.ReportedOpTests","NumericalAdapters.ReportedHornerTests","NumericalAdapters.ReportedMixedTests","NumericalAdapters.ReportedSumTests","NumericalAdapters.ReportedDotTests","NumericalAdapters.ReportedTriangularTests","NumericalAdapters.ReportedScheduleTests", "NumericalAdapters.StickyTests", "NumericalAdapters.FusedRangeTests", "NumericalAdapters.PostprocessTests", "NumericalAdapters.ZeroOutputTests", "NumericalAdapters.FusedHornerTests", "NumericalAdapters.TridiagonalTests", "NumericalAdapters.TreeDotTests", "NumericalAdapters.MixedSumTests", "NumericalAdapters.BlockDotTests", "NumericalAdapters.CGSTests", "NumericalAdapters.ConditionedSystemsTests", "NumericalAdapters.CircuitTests","NumericalAdapters.ReplayTests","NumericalAdapters.FirstStopTests","NumericalAdapters.SelectionTests","NumericalAdapters.StateErrorTests", "NumericalAdapters.InstantiationTests", "NumericalAdapters.FPBindingTests", "NumericalAdapters.FPBindings", "NumericalAdapters.VectorDomainTests", "NumericalAdapters.VectorKernelTests", "NumericalAdapters.DependentScheduleTests", "NumericalAdapters.StateUpdateTests", "NumericalAdapters.SiteCompositionTests", "NumericalAdapters.CorrelatedTests", "NumericalAdapters.TransportTests", "NumericalAdapters.ProviderTests", "NumericalAdapters.ExpressionTests", "NumericalAdapters.FPBackend", "NumericalAdapters.FPBackendTests", "NumericalAdapters.FoldScheduleTests", "NumericalAdapters.HeterogeneousTests", "NumericalAdapters.HornerTests", "NumericalAdapters.ProfileStrengtheningTests", "NumericalAdapters.ProfileTests", "NumericalAdapters.RangeInvariantTests"]

@@ -3,7 +3,7 @@
 Reference for the binary32/binary64 representation, rounding, and operation
 proofs. Start with [Using FP](Using.md) to apply the numerical theorems.
 The [coverage ledger](../IEEE754Coverage.md) records the precise conformance
-scope and open obligations.
+scope and limits.
 
 ## Total nearest-even rounding
 
@@ -11,8 +11,8 @@ scope and open obligations.
 IEEE bits and `.flags` reports each of the five exceptions. An optional Boolean
 argument selects the sign of an exact zero. Nonzero inputs rounded to zero retain
 their sign; overflow returns signed infinity with overflow and inexact flags.
-Inputs are exact rationals, so this interface does not yet handle NaN or infinity
-operands of arithmetic operations.
+This endpoint takes an exact rational. Use the word operations below for
+NaNs and infinities.
 
 `roundNearest_spec` proves refinement to the independent real-valued contract
 `Spec.NearestRounding`, including every flag. Underflow requires both inexactness
@@ -26,10 +26,8 @@ range and normalizes an integer coefficient. `roundNearest_projection` proves
 that decoding the total result recovers the previous `roundNearest?` interface,
 providing the connection for subsequent integration with reduction proofs.
 
-Total arithmetic operators and scheduled reductions are described below.
-The formal overflow contract uses the existing
-nearest-even midpoint threshold. Its equivalence to the unbounded-exponent
-range test is now proved for every exact rational input.
+`Spec.overflowWithMode_nearestEven_iff` proves that the nearest-even midpoint
+threshold agrees with the unbounded-exponent range test for every real input.
 
 ## Total rounding in all five modes
 
@@ -47,6 +45,28 @@ result can still round back to maxFinite without overflow, while raising inexact
 `scaledRound_representable` proves finite encoding is possible whenever this
 overflow test is false, including significand carry and gradual underflow.
 
+Import `FP.IEEE.Software.RoundingCharacterization` for `roundWithMode_finite_iff`.
+When overflow is absent, this theorem characterizes the decoded word as the
+unique value satisfying `Spec.IsFiniteRound` over the whole finite value set.
+The nearest modes minimize absolute error. At a tie, nearest-even selects the
+even multiple of the gap between the two neighbors, including at a binade carry.
+Nearest-away selects the larger magnitude.
+The directed modes select the least upper or greatest lower bound, and
+toward-zero selects the directed bound on the side toward zero.
+`roundSqrt_finite_iff` applies the same specification to an exact real square
+root, including an irrational root.
+
+`Spec.noOverflowWithMode_iff` gives the exact nonoverflowing real intervals.
+Write `M` for maxFinite, `B` for the first value of the next binade, and `T`
+for their midpoint.
+
+| Mode | Nonoverflowing exact input |
+| --- | --- |
+| Nearest-even and nearest-away | `(-T, T)` |
+| Toward zero | `(-B, B)` |
+| Toward negative | `[-M, B)` |
+| Toward positive | `(-B, M]` |
+
 `roundWithMode_projection` recovers the rational rounded value when there is
 no overflow. `roundWithMode_mixed_error` supplies a decoded result and the bound
 `2*u*abs(x) + minSubnormal` for every mode. The sharper nearest-mode half-quantum
@@ -55,8 +75,9 @@ on the selected lattice and exactness of all modes on representable inputs.
 
 This endpoint uses the unbounded-exponent overflow definition directly. The
 older `roundNearest` endpoint retains its midpoint-threshold contract.
-`overflowWithMode_even_iff` proves that the tests coincide for every exact rational
-input, including both signs of the exact overflow midpoint. This yields
+`Spec.nearestRounding_iff_rounding` proves equivalence of both real contracts.
+`overflowWithMode_even_iff` specializes the range equivalence to the executable
+rational tests, including both signs of the exact overflow midpoint. This yields
 `roundWithMode_even_eq`: equality of the entire result, including bits and flags,
 with no range assumption. `roundWithMode_even_projection` and
 `roundWithMode_even_cast` connect the new endpoint to the original rational and
@@ -67,8 +88,8 @@ The new endpoint also inherits the sharper nearest-even bound
 relative-error theorem under `Format.Safe` through `roundWithMode_even_relativeError`.
 These supply the local rounding connection for the existing reduction proofs.
 Same-format add/subtract/multiply now handle special operands as described below.
-Total scheduled reductions return words and sticky flags. The final
-clause-by-clause conformance audit is still pending.
+Total scheduled reductions return words and sticky flags. The
+[binding audit](Binding.md) maps the software laws to the written clauses.
 
 ## Total addition, subtraction and multiplication
 
@@ -122,8 +143,8 @@ NaN priority is resolved before payload conversion or subtraction's sign change.
 `mixedBinary_even_projection`, `mixedBinary_even_mixed_error`, and
 `mixedBinary_mixed_error` supply finite-model and numerical connections, with
 unit roundoff and underflow scale determined by the destination. The bounds
-retain finite-input and nonoverflow qualifications. Mixed-precision reduction
-schedules are not yet provided.
+retain finite-input and nonoverflow qualifications. See the
+[shared mixed proof](../examples/adapters/portable/rich/README.md) for a mixed schedule.
 
 ## Total division
 
@@ -145,6 +166,37 @@ including overflow. `_mixed_error` and `_even_mixed_error` allow gradual underfl
 when the quotient does not overflow. Under the original `Safe` quotient condition,
 `mixedDiv_even_backward` expresses the decoded result as
 `(x*(1+δ))/y`, with `abs(δ) ≤ destination.unitRoundoff`.
+
+## Integers and exponents
+
+`Software.fromBits I mode kind a` takes a `BitVec w`. Use `.signed` for
+two's complement and `.unsigned` for a natural value. Width zero contains
+only zero. `fromInteger` accepts an unbounded mathematical integer.
+For either target, `fromBits_exact` proves all unsigned inputs through
+the precision width and signed inputs through one more bit are exact.
+Larger widths use the same rounder, including mode-dependent overflow.
+
+For an integer destination use `toBits I kind w mode a` to suppress inexact
+or `toBitsExact` to report it. The range check uses the rounded integer.
+Invalid conversions clamp to the destination bounds, with either NaN
+class mapping to zero. Invalid suppresses inexact. A negative source
+rounding to zero is valid for unsigned output.
+
+Use `scaleBInt32` for the associated integer binding and `scaleBBounded`
+for unbounded signed factors. Both skip huge powers without changing the
+word or flags. `logBInt` returns the binade exponent for finite nonzero
+inputs and signals invalid with `Int32.minValue` otherwise. `logBFloat`
+returns negative infinity with divide-by-zero for either zero, positive
+infinity for either infinity and a quiet NaN for NaN input.
+
+## Exact remainder
+
+`Software.remainder I a b` is independent of the active rounding mode.
+For finite inputs with nonzero divisor, the result is exactly `x - n * y`,
+where `n` is the nearest integer to `x / y` with even ties. A zero residual
+keeps the dividend sign. `Spec.remainder_representable` covers tiny residuals
+as well. The complete word and flag laws are `Software.remainder_spec` and
+`Software.remainder_flags`.
 
 ## Total fused multiply-add and square root
 
@@ -181,9 +233,8 @@ all-mode theorem, `mixedSqrt_zero`.
 `FMATests` and `SqrtTests` use kernel evaluation for cancellation, single-rounding
 ties, special values, payload selection, exact and inexact subnormals, overflow,
 and the distinction between precision-rounding tininess and final result class.
-These arithmetic families are complete at the software-contract level; the broader
-IEEE completion ledger still includes auxiliary operations, text/integer conversions,
-and the final clause-by-clause conformance audit.
+The [binding record](../FP/Adapters/Version.lean) also covers auxiliary
+operations, text and integer conversions.
 
 ## Numerical analysis tools: intervals, neighbors, scaling, and product residuals
 

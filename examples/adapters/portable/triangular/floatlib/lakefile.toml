@@ -1,0 +1,22 @@
+name = "PortableTriangularFloatLib"
+defaultTargets = ["Demo"]
+packagesDir = "../../../../../.lake/floatlib-packages"
+
+[[require]]
+name = "floatlib-numerical-adapter"
+path = "../../../../../packages/floatlib-adapter"
+
+[[lean_lib]]
+name = "TriangularProof"
+srcDir = "../shared"
+
+[[lean_lib]]
+name = "TriangularDomain"
+srcDir = "../shared"
+
+[[lean_lib]]
+name = "Demo"
+
+[[lean_lib]]
+name = "FloatLibFormatBounds"
+srcDir = "../../bindings/floatlib"

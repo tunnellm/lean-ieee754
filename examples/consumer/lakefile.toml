@@ -1,5 +1,5 @@
 name = "FPExamples"
-version = "0.1.0"
+version = "0.2.0"
 defaultTargets = ["Examples"]
 # Share dependency sources and their compiled cache with the parent checkout.
 # A separate application can omit this setting and use its own .lake/packages.

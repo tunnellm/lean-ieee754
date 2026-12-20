@@ -1,4 +1,5 @@
 import FP.IEEE.Software.Neighbors
+import FP.IEEE.Software.NeighborSigns
 import FP.IEEE.Software.Scaling
 import FP.IEEE.Software.Intervals
 import FP.IEEE.Software.ProductResidual
@@ -10,6 +11,14 @@ set_option maxHeartbeats 12000000
 namespace FP.IEEE.Software.Tests
 private def toolFlags (r : Result α) : List Bool :=
   [.invalid, .divideByZero, .overflow, .underflow, .inexact].map r.flags
+
+example : (nextUp fp32 0x80000001).value = 0x80000000#32 ∧
+    (nextDown fp32 1).value = 0#32 ∧
+    (nextDown fp64 0x8000000000000000).value = 0x8000000000000001#64 ∧
+    (nextUp fp64 0).value = 1#64 ∧
+    (nextDown fp64 0xfff0000000000123).value = 0xfff8000000000123#64 ∧
+    toolFlags (nextDown fp64 0xfff0000000000123) = [true,false,false,false,false] ∧
+    toolFlags (nextUp fp32 0x7fc00123) = [false,false,false,false,false] := by decide +kernel
 
 /-- A binade boundary has different upward and downward spacings. -/
 example : (nextUp fp32 0x3f800000).value = 0x3f800001#32 ∧

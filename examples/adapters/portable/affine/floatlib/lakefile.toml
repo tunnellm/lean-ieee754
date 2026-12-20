@@ -1,0 +1,18 @@
+name = "PortableAffineFloatLib"
+defaultTargets = ["Demo"]
+packagesDir = "../../../../../.lake/floatlib-packages"
+
+[[require]]
+name = "floatlib-numerical-adapter"
+path = "../../../../../packages/floatlib-adapter"
+
+[[lean_lib]]
+name = "AffineProof"
+srcDir = "../shared"
+
+[[lean_lib]]
+name = "FloatLibFormatBounds"
+srcDir = "../../bindings/floatlib"
+
+[[lean_lib]]
+name = "Demo"

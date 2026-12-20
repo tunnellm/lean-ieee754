@@ -1,3 +1,9 @@
 import Examples.AbstractDot
+import Examples.Binding
 import Examples.IEEEDot
+import Examples.IntervalImport
 import Examples.CompensatedSum
+import Examples.MixedSum
+import Examples.FusedHorner
+import Examples.Selected
+import Examples.Schedules

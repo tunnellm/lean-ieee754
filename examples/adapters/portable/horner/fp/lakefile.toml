@@ -1,0 +1,18 @@
+name = "PortableHornerFP"
+defaultTargets = ["Demo"]
+packagesDir = "../../../../../.lake/packages"
+
+[[require]]
+name = "fp-numerical-adapter"
+path = "../../../../../packages/fp-adapter"
+
+[[lean_lib]]
+name = "HornerProof"
+srcDir = "../shared"
+
+[[lean_lib]]
+name = "Demo"
+
+[[lean_lib]]
+name = "FPFormatBounds"
+srcDir = "../../bindings/fp"
