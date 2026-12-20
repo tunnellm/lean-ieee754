@@ -1,0 +1,18 @@
+name = "PortableHornerFloatLib"
+defaultTargets = ["Demo"]
+packagesDir = "../../../../../.lake/floatlib-packages"
+
+[[require]]
+name = "floatlib-numerical-adapter"
+path = "../../../../../packages/floatlib-adapter"
+
+[[lean_lib]]
+name = "HornerProof"
+srcDir = "../shared"
+
+[[lean_lib]]
+name = "Demo"
+
+[[lean_lib]]
+name = "FloatLibFormatBounds"
+srcDir = "../../bindings/floatlib"

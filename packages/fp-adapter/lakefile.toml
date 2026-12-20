@@ -1,0 +1,16 @@
+name = "fp-numerical-adapter"
+version = "0.2.0"
+license = "Apache-2.0"
+defaultTargets = ["FPAdapter"]
+
+[[require]]
+name = "numerical-adapters"
+path = "../numerical-adapters"
+
+[[require]]
+name = "FP"
+path = "../.."
+
+[[lean_lib]]
+name = "FPAdapter"
+srcDir = "../.."

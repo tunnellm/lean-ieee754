@@ -1,2 +1,6 @@
 .lake/
 .local-notes/
+
+# Python bytecode is generated locally.
+__pycache__/
+*.py[cod]

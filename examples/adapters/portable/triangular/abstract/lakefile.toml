@@ -1,0 +1,23 @@
+name = "AbstractTriangularConsumer"
+defaultTargets = ["TriangularProof", "TriangularTests", "TriangularDomain", "TriangularDomainTests"]
+packagesDir = "../../../../../.lake/packages"
+
+[[require]]
+name = "numerical-adapters"
+path = "../../../../../packages/numerical-adapters"
+
+[[lean_lib]]
+name = "TriangularProof"
+srcDir = "../shared"
+
+[[lean_lib]]
+name = "TriangularTests"
+srcDir = "../shared"
+
+[[lean_lib]]
+name = "TriangularDomain"
+srcDir = "../shared"
+
+[[lean_lib]]
+name = "TriangularDomainTests"
+srcDir = "../shared"

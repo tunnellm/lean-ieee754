@@ -1,0 +1,25 @@
+name = "PortableTriangularFP"
+defaultTargets = ["Demo"]
+packagesDir = "../../../../../.lake/packages"
+
+[[require]]
+name = "fp-numerical-adapter"
+path = "../../../../../packages/fp-adapter"
+
+[[lean_lib]]
+name = "TriangularProof"
+srcDir = "../shared"
+
+[[lean_lib]]
+name = "TriangularDomain"
+srcDir = "../shared"
+
+[[lean_lib]]
+name = "Demo"
+
+[[lean_lib]]
+name = "FPFormatBounds"
+srcDir = "../../bindings/fp"
+
+[[lean_lib]]
+name = "SelectedSolve"

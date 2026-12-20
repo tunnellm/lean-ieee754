@@ -1,0 +1,14 @@
+name = "PortableRichFloatLib"
+defaultTargets = ["Demo"]
+packagesDir = "../../../../../.lake/floatlib-packages"
+
+[[require]]
+name = "floatlib-numerical-adapter"
+path = "../../../../../packages/floatlib-adapter"
+
+[[lean_lib]]
+name = "RichProof"
+srcDir = "../shared"
+
+[[lean_lib]]
+name = "Demo"

@@ -14,19 +14,24 @@ private def prodCancel64 : List (fp64.Word × fp64.Word) :=
   [(0x3ff0000000000001,0x3feffffffffffffe),(0xbff0000000000000,0x3ff0000000000000)]
 
 /-- Product roundoff is recovered through cancellation, in both formats. -/
-example : (compensatedDotList? fp32 prodCancel32).map (fun r => (r.result.value,r.errorBound)) =
+private theorem cancellationCertificates :
+    (compensatedDotList? fp32 prodCancel32).map (fun r => (r.result.value,r.errorBound)) =
     some (0xa8800000#32,0) ∧
     (compensatedDotList? fp64 prodCancel64).map (fun r => (r.result.value,r.errorBound)) =
     some (0xb970000000000000#64,0) := by decide +kernel
 
 /-- End-to-end equality with the mathematical dot product follows from a zero radius. -/
 example : fp32.decode? (compensatedDotList fp32 prodCancel32).value = some ((2 : ℝ)^(-46 : ℤ) * (-1)) := by
-  have he := compensatedDotList_exact_of_zero_bound fp32 prodCancel32 (by decide +kernel)
+  have hb := congrArg (Option.map Prod.snd) cancellationCertificates.1
+  rw [Option.map_map] at hb
+  have he := compensatedDotList_exact_of_zero_bound fp32 prodCancel32 hb
   have hs : (prodCancel32.map (fun p => wordRat fp32 p.1*wordRat fp32 p.2)).sum = -(2 : ℚ)^(-46 : ℤ) := by decide +kernel
   simpa [hs] using he
 
 example : fp64.decode? (compensatedDotList fp64 prodCancel64).value = some (-((2 : ℝ)^(-104 : ℤ))) := by
-  have he := compensatedDotList_exact_of_zero_bound fp64 prodCancel64 (by decide +kernel)
+  have hb := congrArg (Option.map Prod.snd) cancellationCertificates.2
+  rw [Option.map_map] at hb
+  have he := compensatedDotList_exact_of_zero_bound fp64 prodCancel64 hb
   have hs : (prodCancel64.map (fun p => wordRat fp64 p.1*wordRat fp64 p.2)).sum = -(2 : ℚ)^(-104 : ℤ) := by decide +kernel
   simpa [hs] using he
 

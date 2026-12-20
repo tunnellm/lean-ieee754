@@ -16,6 +16,10 @@ jobs:
 
     steps:
       - uses: actions/checkout@v5
+      - name: Verify the checkout and record the exact build revision
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git show -s --format='Building %H (tree %T)' HEAD
       - uses: leanprover/lean-action@v1
         with:
           auto-config: false
@@ -25,3 +29,18 @@ jobs:
       - name: Build downstream examples
         working-directory: examples/consumer
         run: lake build
+
+      - name: Check standalone Lean resolution of public imports
+        run: lake env lean examples/consumer/Examples/MixedSum.lean
+
+      - name: Compare software words and flags with pinned SoftFloat
+        run: sh tests/softfloat/run.sh
+
+      - name: Check adapter boundaries and shared consumers
+        run: python3 scripts/check_adapters.py
+
+      - name: Check the exported source archive
+        run: |
+          set -o pipefail
+          git archive "$GITHUB_SHA" | python3 -B scripts/check_adapters.py --check-archive
+          git diff --exit-code "$GITHUB_SHA" --
